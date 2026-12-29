@@ -1,3 +1,20 @@
+const opening = document.getElementById("opening");
+const openBtn = document.getElementById("openBtn");
+const mainCard = document.getElementById("mainCard");
+
+// Saat tombol "Buka Ucapan" diklik
+openBtn.addEventListener("click", () => {
+    opening.classList.add("fade-out");
+
+    setTimeout(() => {
+        opening.style.display = "none";
+        mainCard.classList.remove("hidden");
+
+        // Mulai efek hati biru berterbangan
+        setInterval(createHeart, 350);
+    }, 800);
+});
+
 // Membuat efek hati biru
 function createHeart() {
     const heart = document.createElement("div");
@@ -30,6 +47,3 @@ function createHeart() {
         }
     }, 20);
 }
-
-// Hati muncul setiap 500 milidetik
-setInterval(createHeart, 500);
